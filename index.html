@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Green computing and responsible e-waste guidance.">
+    <title>EcoCircuit | E-Waste Adviser</title>
+    <style>
+        :root {
+            --g: #176b49;
+            --d: #123b2c;
+            --m: #eaf5ed;
+            --ink: #20342a;
+            --muted: #65766c
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: #f7faf7;
+            color: var(--ink);
+            font: 16px/1.6 Arial, sans-serif
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        .wrap {
+            max-width: 1100px;
+            width: calc(100% - 36px);
+            margin: auto
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #dce8df;
+            position: sticky;
+            top: 0;
+            z-index: 5
+        }
+
+        .nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--d)
+        }
+
+        .brand span {
+            color: var(--g)
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #52665a
+        }
+
+        .hero {
+            padding: 75px 0;
+            background: linear-gradient(120deg, #f1f8f2, #e4f3e8)
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 35px;
+            align-items: center
+        }
+
+        .tag {
+            color: var(--g);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.06;
+            letter-spacing: -2px;
+            color: var(--d);
+            margin: 14px 0
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #5e7065;
+            max-width: 600px
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--g);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 0;
+            cursor: pointer
+        }
+
+        .art {
+            min-height: 300px;
+            border-radius: 28px;
+            background: var(--d);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px
+        }
+
+        .art .leaf {
+            font-size: 110px;
+            text-align: center
+        }
+
+        .art strong {
+            color: #c5ec9a;
+            font-size: 22px
+        }
+
+        section {
+            padding: 65px 0
+        }
+
+        .head {
+            max-width: 660px;
+            margin-bottom: 25px
+        }
+
+        .head small {
+            color: var(--g);
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .head h2 {
+            font-size: 36px;
+            line-height: 1.15;
+            color: var(--d);
+            margin: 8px 0
+        }
+
+        .head p,
+        .muted {
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dce8df;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 30px #123b2c0c
+        }
+
+        .card h3 {
+            color: var(--d);
+            margin: 0 0 8px
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 6px
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd9ce;
+            border-radius: 10px;
+            background: white;
+            font-size: 15px
+        }
+
+        button {
+            margin-top: 18px;
+            width: 100%
+        }
+
+        .result {
+            display: none;
+            background: var(--m);
+            border: 1px solid #c8e1d0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px
+        }
+
+        .result h4 {
+            margin: 0;
+            color: var(--d)
+        }
+
+        .result li {
+            margin: 7px 0
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .mini {
+            background: white;
+            border: 1px solid #dce8df;
+            border-radius: 16px;
+            padding: 22px
+        }
+
+        .emoji {
+            font-size: 30px
+        }
+
+        .mini h3 {
+            color: var(--d);
+            margin: 7px 0
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .step {
+            border-left: 3px solid #72ad85;
+            background: white;
+            padding: 18px;
+            border-radius: 0 12px 12px 0
+        }
+
+        .step b {
+            color: var(--g);
+            font-size: 12px
+        }
+
+        .step h3 {
+            color: var(--d);
+            margin: 6px 0
+        }
+
+        .dark {
+            background: var(--d);
+            color: white
+        }
+
+        .dark .head h2 {
+            color: white
+        }
+
+        .dark .head p {
+            color: #cbdccf
+        }
+
+        .safety {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .safety div {
+            border: 1px solid #ffffff30;
+            padding: 15px;
+            border-radius: 12px;
+            color: #e2eee5
+        }
+
+        details {
+            background: white;
+            padding: 16px;
+            border: 1px solid #dce8df;
+            border-radius: 12px;
+            margin: 10px 0
+        }
+
+        summary {
+            font-weight: bold;
+            color: var(--d);
+            cursor: pointer
+        }
+
+        details p {
+            color: var(--muted)
+        }
+
+        footer {
+            background: #0d3022;
+            color: #d5e4d9;
+            padding: 28px 0;
+            font-size: 13px
+        }
+
+        @media(max-width:760px) {
+
+            .hero-grid,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr 1fr
+            }
+
+            nav {
+                gap: 10px;
+                font-size: 12px
+            }
+
+            .hero {
+                padding: 48px 0
+            }
+        }
+
+        @media(max-width:480px) {
+            nav {
+                display: none
+            }
+
+            .safety {
+                grid-template-columns: 1fr
+            }
+
+            .head h2 {
+                font-size: 29px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="#">♻ <span>EcoCircuit</span></a>
+            <nav><a href="#adviser">Adviser</a><a href="#why">Why it matters</a><a href="#steps">What to do</a><a
+                    href="#safety">Safety</a></nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="tag">Green computing • Sustainable choices</div>
+                    <h1>Give your old tech a <span style="color:var(--g)">better next step.</span></h1>
+                    <p>A simple guide to help you decide whether to keep, repair, reuse or responsibly recycle everyday
+                        electronic items.</p><a class="btn" href="#adviser">Explore the adviser →</a>
+                </div>
+                <div class="art">
+                    <div>MAKE THOUGHTFUL TECH CHOICES</div>
+                    <div class="leaf">🌿</div><strong>Reduce • Repair • Reuse • Recycle</strong>
+                </div>
+            </div>
+        </section>
+        <section id="adviser">
+            <div class="wrap">
+                <div class="head"><small>Interactive tool</small>
+                    <h2>What should I do with my device?</h2>
+                    <p>Select an item and its condition to see simple suggestions.</p>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Device adviser</h3>
+                        <p class="muted">Your choices stay in this browser. No personal information is collected.</p>
+                        <label for="device">Electronic item</label><select id="device">
+                            <option value="">Choose an item</option>
+                            <option value="phone">Mobile phone</option>
+                            <option value="laptop">Laptop / computer</option>
+                            <option value="charger">Charger / cable</option>
+                            <option value="battery">Battery / power bank</option>
+                            <option value="other">Keyboard, mouse or accessory</option>
+                        </select>
+                        <label for="condition">Current condition</label><select id="condition">
+                            <option value="working">Working properly</option>
+                            <option value="slow">Slow / may need repair</option>
+                            <option value="broken">Damaged / not working</option>
+                            <option value="unwanted">Working but no longer needed</option>
+                        </select>
+                        <button class="btn" id="go">Show my suggestions</button>
+                        <div class="result" id="result" aria-live="polite"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Before replacing a device</h3>
+                        <p>Ask yourself three simple questions:</p>
+                        <ul>
+                            <li>Can it continue to meet my needs?</li>
+                            <li>Can a qualified service provider repair it?</li>
+                            <li>Can someone else reuse it safely?</li>
+                        </ul>
+                        <p class="muted">If it cannot be reused, check an authorised local e-waste collection option.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="why" style="background:white">
+            <div class="wrap">
+                <div class="head"><small>Why it matters</small>
+                    <h2>Better habits make a difference.</h2>
+                    <p>Responsible choices help reduce avoidable waste and encourage better use of electronic products
+                        and resources.</p>
+                </div>
+                <div class="cards">
+                    <div class="mini">
+                        <div class="emoji">🌍</div>
+                        <h3>Care for the environment</h3>
+                        <p class="muted">Keep electronic items out of ordinary waste streams and use appropriate
+                            collection channels.</p>
+                    </div>
+                    <div class="mini">
+                        <div class="emoji">🔧</div>
+                        <h3>Extend device life</h3>
+                        <p class="muted">Repair and maintenance may help a device remain useful for longer.</p>
+                    </div>
+                    <div class="mini">
+                        <div class="emoji">♻️</div>
+                        <h3>Use resources wisely</h3>
+                        <p class="muted">Reuse and responsible recycling support more thoughtful consumption.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="steps">
+            <div class="wrap">
+                <div class="head"><small>Simple pathway</small>
+                    <h2>Follow the responsible-device steps.</h2>
+                </div>
+                <div class="steps">
+                    <div class="step"><b>STEP 01</b>
+                        <h3>Reduce</h3>
+                        <p>Take care of devices and avoid unnecessary upgrades.</p>
+                    </div>
+                    <div class="step"><b>STEP 02</b>
+                        <h3>Repair</h3>
+                        <p>Check whether a qualified repair is practical.</p>
+                    </div>
+                    <div class="step"><b>STEP 03</b>
+                        <h3>Reuse</h3>
+                        <p>Pass on working devices after removing personal data.</p>
+                    </div>
+                    <div class="step"><b>STEP 04</b>
+                        <h3>Recycle</h3>
+                        <p>Use an authorised e-waste collection channel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="dark" id="safety">
+            <div class="wrap">
+                <div class="head"><small style="color:#c5ec9a">Safety first</small>
+                    <h2>Handle electronic waste responsibly.</h2>
+                    <p>Remember these basic precautions.</p>
+                </div>
+                <div class="safety">
+                    <div>✓ Back up files and sign out of accounts before handing over a phone or computer.</div>
+                    <div>✓ Follow the manufacturer's instructions for securely removing personal data.</div>
+                    <div>✓ Never open, puncture, burn or dismantle batteries or electronic components.</div>
+                    <div>✓ Do not put batteries or electronics in ordinary household waste.</div>
+                    <div>✓ For damaged or swollen batteries, avoid unnecessary handling and contact an appropriate
+                        authorised collection point.</div>
+                    <div>✓ Check current local government or authorised producer take-back information.</div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="wrap">
+                <div class="head"><small>Quick answers</small>
+                    <h2>Frequently asked questions</h2>
+                </div>
+                <details>
+                    <summary>What is e-waste?</summary>
+                    <p>Discarded electrical or electronic products such as phones, computers, chargers, cables,
+                        batteries and accessories.</p>
+                </details>
+                <details>
+                    <summary>Does this website find recycling centres?</summary>
+                    <p>No. This version provides general guidance only. Check official local sources for current
+                        authorised collection options.</p>
+                </details>
+                <details>
+                    <summary>Does the adviser use AI?</summary>
+                    <p>No. It uses simple JavaScript rules to match the selected device and condition with guidance.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><b>EcoCircuit</b> — Green Computing & E-Waste Reduction Advisory Tool<br>Student mini-project
+            prototype • SDG 12: Responsible Consumption and Production</div>
+    </footer>
+    <script>
+        const tips = {
+            phone: { working: ["Keep using the phone if it meets your needs.", "Protect it from damage and avoid replacing it unnecessarily."], slow: ["Back up important data and ask a trusted service provider about maintenance or repair.", "Consider repair before replacement if practical."], broken: ["Ask a qualified service provider whether repair is practical.", "If it cannot be repaired, use an authorised e-waste collection channel."], unwanted: ["Consider passing it on after securely removing personal data.", "If reuse is not possible, use an authorised e-waste collection channel."] },
+            laptop: { working: ["Continue using it for study or other suitable tasks.", "Maintain the device and install appropriate updates."], slow: ["Check storage and software, then consider a qualified repair assessment.", "A practical repair may extend its useful life."], broken: ["Ask a qualified service provider for a repair assessment.", "If beyond repair, use an authorised e-waste recycler."], unwanted: ["Consider reuse or donation after securely removing personal data.", "Otherwise use an authorised e-waste channel."] },
+            charger: { working: ["Keep using compatible, undamaged chargers and cables.", "Avoid unnecessary replacements."], slow: ["Ask a qualified service provider to check the issue.", "Use compatible certified replacements when needed."], broken: ["Stop using damaged cables or adapters.", "Use an authorised e-waste collection point."], unwanted: ["Pass on a working compatible accessory if useful.", "Otherwise use an authorised e-waste channel."] },
+            battery: { working: ["Follow the manufacturer's instructions for use and storage.", "Keep it away from excessive heat and physical damage."], slow: ["Ask the manufacturer or a qualified service provider about battery health.", "Do not open or repair it yourself."], broken: ["Do not puncture, open, burn or put it in household waste.", "Avoid unnecessary handling and contact an appropriate authorised collection point."], unwanted: ["Keep it protected from damage while awaiting collection.", "Follow manufacturer take-back guidance."] },
+            other: { working: ["Keep using it or pass it on if safe and useful.", "Avoid unnecessary replacements."], slow: ["Check whether a simple repair or compatible part is available.", "Consider repair if practical."], broken: ["Stop using unsafe or damaged electrical accessories.", "Use an authorised e-waste collection channel."], unwanted: ["Reuse or donate it if it works and is useful.", "Otherwise use an authorised e-waste channel."] }
+        };
+        document.getElementById('go').addEventListener('click', () => { let d = document.getElementById('device').value, c = document.getElementById('condition').value, r = document.getElementById('result'); r.style.display = 'block'; if (!d) { r.innerHTML = '<h4>Please choose an electronic item first.</h4>'; return; } r.innerHTML = '<h4>Your suggested next steps</h4><ul>' + tips[d][c].map(x => '<li>' + x + '</li>').join('') + '</ul><p class="muted">General guidance only. Check manufacturer instructions and authorised local collection options.</p>'; });
+    </script>
+</body>
+
+</html>
